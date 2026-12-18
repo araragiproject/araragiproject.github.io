@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="paper" data-font="literata">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Araragi Project</title>
+  <meta name="description" content="Araragi Project — Minimalist edebiyat ve felsefe kütüphanesi." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261218-3" />
+</head>
+<body>
+  <!-- 2px Top Reading Progress Line (visible in reader & Zen mode) -->
+  <div class="reading-line" id="readingLine" hidden>
+    <div class="reading-line-fill" id="readingLineFill"></div>
+  </div>
+
+  <!-- Library Header (Home & Author Views) -->
+  <header class="site-header" id="libraryHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="text-btn back-btn" id="authorBackBtn" hidden aria-label="Yazarlara dön">←</button>
+        <a href="#/" class="wordmark" id="siteWordmark">Araragi Project</a>
+      </div>
+      <div class="header-right">
+        <button class="text-btn sync-trigger" id="librarySyncBtn">
+          <span class="status-dot" id="librarySyncDot"></span>
+          <span>Eşleştir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Reader Header (Reader View only; hidden in Zen mode) -->
+  <header class="site-header reader-header" id="readerHeader" hidden>
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="text-btn back-btn" id="readerBackBtn" aria-label="Kitaplara dön">←</button>
+        <button class="text-btn" id="tocBtn">İçindekiler</button>
+      </div>
+      <div class="header-center" id="readerHeaderTitle"></div>
+      <div class="header-right">
+        <a class="text-btn pdf-link" id="readerPdfBtn" hidden title="PDF olarak indir">PDF</a>
+        <button class="text-btn" id="appearanceBtn" aria-expanded="false" aria-controls="appearancePopover">Görünüm</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single Appearance Popover (Font, Theme, Size, Footnotes, Sync) -->
+  <div class="popover" id="appearancePopover" hidden role="dialog" aria-label="Okuma görünümü">
+    <div class="pop-group">
+      <div class="pop-label">Yazı Tipi</div>
+      <div class="pop-grid cols-2" id="fontOptions">
+        <button class="pop-opt" data-font="literata" style="font-family:'Literata',serif">Literata</button>
+        <button class="pop-opt" data-font="garamond" style="font-family:'EB Garamond',serif">EB Garamond</button>
+        <button class="pop-opt" data-font="newsreader" style="font-family:'Newsreader',serif">Newsreader</button>
+        <button class="pop-opt" data-font="inter" style="font-family:'Inter',sans-serif">Inter</button>
+      </div>
+    </div>
+
+    <div class="pop-group">
+      <div class="pop-label">Tema</div>
+      <div class="pop-grid cols-3" id="themeOptions">
+        <button class="pop-opt theme-chip" data-theme="paper">
+          <span class="swatch swatch-paper"></span>Kâğıt
+        </button>
+        <button class="pop-opt theme-chip" data-theme="sepia">
+          <span class="swatch swatch-sepia"></span>Sepya
+        </button>
+        <button class="pop-opt theme-chip" data-theme="night">
+          <span class="swatch swatch-night"></span>Gece
+        </button>
+      </div>
+    </div>
+
+    <div class="pop-group pop-row">
+      <span class="pop-label inline">Boyut</span>
+      <div class="size-stepper">
+        <button class="step-btn" id="fontDecBtn" aria-label="Yazıyı küçült">A−</button>
+        <span class="size-value" id="fontSizeValue">19</span>
+        <button class="step-btn" id="fontIncBtn" aria-label="Yazıyı büyüt">A+</button>
+      </div>
+    </div>
+
+    <div class="pop-group pop-row">
+      <span class="pop-label inline">Dipnotlar</span>
+      <div class="seg-toggle" id="footnoteOptions">
+        <button class="seg-btn" data-fn="on">Açık</button>
+        <button class="seg-btn" data-fn="off">Tıklayınca</button>
+      </div>
+    </div>
+
+    <div class="pop-divider"></div>
+
+    <div class="pop-footer">
+      <button class="pop-link" id="readerSyncBtn">
+        <span class="status-dot" id="readerSyncDot"></span>
+        <span id="readerSyncLabel">Eşleştir</span>
+      </button>
+      <button class="pop-link mono" id="jumpSavedBtn" hidden title="Kıvrılan / son kalınan yere git">Kaldığım yer</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: Authors Grid -->
+  <main class="gallery-shell" id="authorsView">
+    <section class="authors-grid" id="authorsGrid" aria-label="Yazarlar"></section>
+  </main>
+
+  <!-- VIEW 2: Author Books Grid -->
+  <main class="gallery-shell" id="authorView" hidden>
+    <h1 class="gallery-heading" id="authorHeading"></h1>
+    <section class="books-grid" id="booksGrid" aria-label="Kitaplar"></section>
+  </main>
+
+  <!-- VIEW 2.5: Saved Highlights ("İşaretlerim") Page -->
+  <main class="gallery-shell marks-shell" id="marksView" hidden>
+    <h1 class="gallery-heading">İşaretlerim</h1>
+    <section class="marks-page-list" id="marksPageList" aria-label="İşaretlenen pasajlar"></section>
+  </main>
+
+  <!-- VIEW 3: Reader View -->
+  <main class="reader-shell" id="readerView" hidden>
+    <header class="book-titlepage" id="bookTitlepage">
+      <div class="titlepage-author" id="titlepageAuthor"></div>
+      <h1 class="titlepage-title" id="titlepageTitle"></h1>
+      <p class="titlepage-sub" id="titlepageSub"></p>
+      <p class="titlepage-orig" id="titlepageOrig"></p>
+    </header>
+    <article class="book-content" id="bookContent" aria-live="polite"></article>
+  </main>
+
+  <!-- Minimal Corner Zen Toggle (Reader View only) -->
+  <button class="zen-toggle" id="zenToggleBtn" hidden title="Arayüzü gizle / göster (Z)" aria-label="Arayüzü gizle veya göster">
+    <svg class="zen-icon-hide" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="2" y="2" width="12" height="12"/>
+      <line x1="2" y1="5.5" x2="14" y2="5.5"/>
+    </svg>
+    <svg class="zen-icon-show" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="2" y="2" width="12" height="12"/>
+    </svg>
+  </button>
+
+  <!-- TOC Drawer -->
+  <div class="scrim" id="tocScrim" hidden></div>
+  <aside class="toc-drawer" id="tocDrawer" aria-hidden="true">
+    <div class="toc-top">
+      <span class="toc-heading" id="tocBookTitle">İçindekiler</span>
+      <button class="text-btn" id="tocCloseBtn" aria-label="Kapat">×</button>
+    </div>
+    <nav class="toc-list" id="tocList"></nav>
+  </aside>
+
+  <!-- Custom Right-Click Context Menu for Passage Highlighting -->
+  <div class="ctx-menu" id="ctxMenu" hidden role="menu">
+    <button class="ctx-item" id="ctxHighlightBtn" role="menuitem">Pasajı işaretle</button>
+    <button class="ctx-item" id="ctxRemoveBtn" role="menuitem" hidden>İşareti kaldır</button>
+  </div>
+
+  <!-- Mobile Selection Bar (for touchscreens without right-click) -->
+  <div class="sel-bar" id="selBar" hidden>
+    <button class="flat-btn solid" id="selHighlightBtn">Pasajı işaretle</button>
+  </div>
+
+  <!-- Quiet Remote Sync Notice -->
+  <div class="remote-notice" id="remoteNotice" hidden>
+    <span class="remote-text" id="remoteText">Diğer cihazda konum güncellendi.</span>
+    <div class="remote-actions">
+      <button class="text-btn strong" id="remoteJumpBtn">Git</button>
+      <button class="text-btn" id="remoteDismissBtn" aria-label="Kapat">×</button>
+    </div>
+  </div>
+
+  <!-- Sync Modal (QR + Sync Code) -->
+  <div class="scrim modal-scrim" id="syncModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+      <div class="modal-top">
+        <h2 class="modal-title" id="syncTitle">Eşleştir</h2>
+        <button class="text-btn" id="syncCloseBtn" aria-label="Kapat">×</button>
+      </div>
+
+      <div class="sync-layout">
+        <div class="qr-frame" id="qrBox" aria-label="QR Kodu"></div>
+        <div class="sync-details">
+          <div class="field-label">Kod</div>
+          <div class="code-line">
+            <code class="sync-code" id="syncCodeDisplay">———</code>
+          </div>
+          <div class="sync-btn-row">
+            <button class="flat-btn" id="copyCodeBtn">Kodu kopyala</button>
+            <button class="flat-btn" id="copyLinkBtn">Link</button>
+            <button class="flat-btn" id="newCodeBtn">Yenile</button>
+          </div>
+          <div class="sync-loc-meta" id="syncSavedInfo"></div>
+        </div>
+      </div>
+
+      <div class="modal-rule"></div>
+
+      <form class="join-row" id="joinForm">
+        <input
+          type="text"
+          id="joinCodeInput"
+          placeholder="Diğer cihazın kodu"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="22"
+        />
+        <button type="submit" class="flat-btn solid">Bağlan</button>
+      </form>
+      <div class="join-status" id="joinFeedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Status Notice -->
+  <div class="notice-toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="./vendor/qrcode.js"></script>
+  <script type="module" src="./app.js?v=20261218-3"></script>
+</body>
+</html>

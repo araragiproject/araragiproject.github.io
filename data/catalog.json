@@ -1,0 +1,155 @@
+{
+  "siteTitle": "Araragi Project",
+  "authors": [
+    {
+      "id": "friedrich-nietzsche",
+      "name": "Friedrich Nietzsche",
+      "portrait": "./assets/authors/nietzsche.jpg",
+      "books": [
+        {
+          "id": "gt",
+          "title": "Tragedyanın Doğuşu",
+          "originalTitle": "Die Geburt der Tragödie",
+          "year": "1872",
+          "sort_order": 1,
+          "cover": "./assets/covers/gt.png",
+          "dataUrl": "./data/gt.json",
+          "pdfUrl": "./pdfs/gt.pdf",
+          "pdfFilename": "Tragedyanin_Dogusu_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "ub",
+          "title": "Çağına Aykırı Düşünceler",
+          "originalTitle": "Unzeitgemässe Betrachtungen",
+          "year": "1873–1876",
+          "sort_order": 2,
+          "cover": "./assets/covers/ub.png",
+          "dataUrl": "./data/ub.json",
+          "pdfUrl": "./pdfs/ub.pdf",
+          "pdfFilename": "Cagina_Aykiri_Dusunceler_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "ma",
+          "title": "İnsanca, Pek İnsanca",
+          "originalTitle": "Menschliches, Allzumenschliches",
+          "year": "1878–1880",
+          "sort_order": 3,
+          "cover": "./assets/covers/ma.png",
+          "dataUrl": "./data/ma.json",
+          "pdfUrl": "./pdfs/ma.pdf",
+          "pdfFilename": "Insanca_Pek_Insanca_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "m",
+          "title": "Tan Kızıllığı",
+          "originalTitle": "Morgenröthe",
+          "year": "1881",
+          "sort_order": 4,
+          "cover": "./assets/covers/m.png",
+          "dataUrl": "./data/m.json",
+          "pdfUrl": "./pdfs/m.pdf",
+          "pdfFilename": "Tan_Kizilligi_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "fw",
+          "title": "Şen Bilim",
+          "originalTitle": "Die fröhliche Wissenschaft",
+          "year": "1882",
+          "sort_order": 5,
+          "cover": "./assets/covers/fw.png",
+          "dataUrl": "./data/fw.json",
+          "pdfUrl": "./pdfs/fw.pdf",
+          "pdfFilename": "Sen_Bilim_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "za",
+          "title": "Böyle Buyurdu Zerdüşt",
+          "originalTitle": "Also sprach Zarathustra",
+          "year": "1883–1885",
+          "sort_order": 6,
+          "cover": "./assets/covers/za.png",
+          "dataUrl": "./data/za.json",
+          "pdfUrl": "./pdfs/za.pdf",
+          "pdfFilename": "Boyle_Buyurdu_Zerdust_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "jgb",
+          "title": "İyinin ve Kötünün Ötesinde",
+          "originalTitle": "Jenseits von Gut und Böse",
+          "year": "1886",
+          "sort_order": 7,
+          "cover": "./assets/covers/jgb.png",
+          "dataUrl": "./data/jgb.json",
+          "pdfUrl": "./pdfs/jgb.pdf",
+          "pdfFilename": "Iyinin_ve_Kotunun_Otesinde_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "gm",
+          "title": "Ahlakın Soykütüğü Üzerine",
+          "originalTitle": "Zur Genealogie der Moral",
+          "year": "1887",
+          "sort_order": 8,
+          "cover": "./assets/covers/gm.png",
+          "dataUrl": "./data/gm.json",
+          "pdfUrl": "./pdfs/gm.pdf",
+          "pdfFilename": "Ahlakin_Soykutugu_Uzerine_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "fwg",
+          "title": "Wagner Vakası",
+          "originalTitle": "Der Fall Wagner",
+          "year": "1888",
+          "sort_order": 9,
+          "cover": "./assets/covers/fwg.png",
+          "dataUrl": "./data/fwg.json",
+          "pdfUrl": "./pdfs/fwg.pdf",
+          "pdfFilename": "Wagner_Vakasi_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "gd",
+          "title": "Putların Alacakaranlığı",
+          "originalTitle": "Götzen-Dämmerung",
+          "year": "1888",
+          "sort_order": 10,
+          "cover": "./assets/covers/gd.png",
+          "dataUrl": "./data/gd.json",
+          "pdfUrl": "./pdfs/gd.pdf",
+          "pdfFilename": "Putlarin_Alacakaranligi_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "ac",
+          "title": "Deccal",
+          "originalTitle": "Der Antichrist",
+          "year": "1888",
+          "sort_order": 11,
+          "cover": "./assets/covers/ac.png",
+          "dataUrl": "./data/ac.json",
+          "pdfUrl": "./pdfs/ac.pdf",
+          "pdfFilename": "Deccal_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "eh",
+          "title": "Ecce Homo",
+          "originalTitle": "Ecce Homo",
+          "year": "1888",
+          "sort_order": 12,
+          "cover": "./assets/covers/eh.png",
+          "dataUrl": "./data/eh.json",
+          "pdfUrl": "./pdfs/eh.pdf",
+          "pdfFilename": "Ecce_Homo_-_Friedrich_Nietzsche.pdf"
+        },
+        {
+          "id": "ncw",
+          "title": "Nietzsche Wagner'e Karşı",
+          "originalTitle": "Nietzsche contra Wagner",
+          "year": "1888",
+          "sort_order": 13,
+          "cover": "./assets/covers/ncw.png",
+          "dataUrl": "./data/ncw.json",
+          "pdfUrl": "./pdfs/ncw.pdf",
+          "pdfFilename": "Nietzsche_Wagner_e_Karsi_-_Friedrich_Nietzsche.pdf"
+        }
+      ]
+    }
+  ]
+}
